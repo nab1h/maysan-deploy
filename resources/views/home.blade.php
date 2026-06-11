@@ -69,6 +69,156 @@
     </div>
 </section>
 
+<!-- ===== OFFERS / العروض ===== -->
+@isset($offers)
+<section id="offers" class="py-20 lg:py-28 relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-72 h-72 bg-gold-400/5 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-brand-800/5 rounded-full translate-x-1/3 translate-y-1/3 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <!-- عنوان السيكشن -->
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+            <div class="inline-flex items-center gap-2 bg-gold-400/10 rounded-full px-5 py-2 mb-4">
+                <i data-lucide="gift" class="w-4 h-4 text-gold-500"></i>
+                <span class="text-gold-600 font-semibold text-sm">عروض لفترة محدودة</span>
+            </div>
+            <h2 class="text-3xl lg:text-5xl font-black text-brand-800 mb-4">عروض <span class="text-gold-500">حصرية</span> لا تُفوَّت</h2>
+            <p class="text-gray-500 text-lg">اغتنمي الفرصة واحجزي الآن قبل انتهاء العروض المحدودة</p>
+        </div>
+    </div>
+
+    <!-- ===== الشريط المتحرك الدائم ===== -->
+    <div class="relative">
+        <!-- تدرج على الأطراف -->
+        <div class="absolute top-0 bottom-0 right-0 w-20 md:w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+        <div class="absolute top-0 bottom-0 left-0 w-20 md:w-32 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+
+        <!-- الشريط -->
+        <div class="marquee-container" dir="ltr">
+            <div class="marquee-track marquee-rtl">
+
+                <!-- === المجموعة الأولى === -->
+                @foreach($offers as $offer)
+                @php
+                $discount = 0;
+                if($offer->old_price > 0) {
+                $discount = round((($offer->old_price - $offer->price) / $offer->old_price) * 100);
+                }
+                $isActive = now()->gte($offer->start_date) && now()->lte($offer->end_date);
+                @endphp
+
+                <div class="marquee-card">
+                    <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 w-[300px] md:w-[340px] h-full group">
+                        <div class="relative h-52 overflow-hidden">
+                            <img src="{{ asset('storage/' . $offer->img) }}"
+                                alt="{{ $offer->title }}"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-900/40 via-transparent to-transparent"></div>
+
+                            @if($discount > 0)
+                            <div class="absolute top-3 left-3 bg-gradient-to-r from-red-500 to-orange-500 text-white text-xs font-black px-4 py-1.5 rounded-full shadow-md flex items-center gap-1">
+                                <i data-lucide="flame" class="w-3 h-3"></i>
+                                خصم {{ $discount }}%
+                            </div>
+                            @endif
+
+                            @if($isActive)
+                            <div class="absolute top-3 right-3 bg-gold-400 text-brand-900 text-xs font-bold px-3 py-1.5 rounded-full shadow-md flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 bg-brand-900 rounded-full animate-pulse"></span>
+                                عرض ساري
+                            </div>
+                            @endif
+                        </div>
+
+                        <div class="p-5">
+                            <h3 class="text-base font-black text-brand-800 mb-2 line-clamp-1 leading-snug">{{ $offer->title }}</h3>
+
+                            <div class="flex items-end gap-2 mb-3">
+                                <span class="text-xl font-black text-brand-800">{{ $offer->price }} <span class="text-xs font-semibold">ر.س</span></span>
+                                @if($offer->old_price)
+                                <span class="text-sm text-gray-400 line-through decoration-red-400">{{ $offer->old_price }} ر.س</span>
+                                @endif
+                            </div>
+
+                            <div class="flex items-center gap-1.5 text-gray-400 text-xs mb-4 bg-brand-50/60 px-3 py-2 rounded-lg">
+                                <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-500 flex-shrink-0"></i>
+                                <span>ينتهي في: {{ \Carbon\Carbon::parse($offer->end_date)->format('d M Y') }}</span>
+                            </div>
+
+                            <a href="{{ route('booking.index') }}"
+                                class="offer-book-btn w-full flex items-center justify-center gap-2 bg-gold-400 hover:bg-gold-500 text-brand-900 font-bold py-2.5 rounded-xl text-sm transition-all duration-300 shadow-md hover:shadow-lg group/btn">
+                                <i data-lucide="calendar-check" class="w-4 h-4 group-hover/btn:animate-bounce"></i>
+                                احجزي الآن
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                @endforeach
+
+                <!-- === المجموعة الثانية (نسخة مكررة للتمرير اللانهائي) === -->
+                @foreach($offers as $offer)
+                @php
+                $discount = 0;
+                if($offer->old_price > 0) {
+                $discount = round((($offer->old_price - $offer->price) / $offer->old_price) * 100);
+                }
+                $isActive = now()->gte($offer->start_date) && now()->lte($offer->end_date);
+                @endphp
+
+                <div class="marquee-card">
+                    <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 w-[300px] md:w-[340px] h-full group">
+                        <div class="relative h-52 overflow-hidden">
+                            <img src="{{ asset('storage/' . $offer->img) }}"
+                                alt="{{ $offer->title }}"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-900/40 via-transparent to-transparent"></div>
+
+                            @if($discount > 0)
+                            <div class="absolute top-3 left-3 bg-gradient-to-r from-red-500 to-orange-500 text-white text-xs font-black px-4 py-1.5 rounded-full shadow-md flex items-center gap-1">
+                                <i data-lucide="flame" class="w-3 h-3"></i>
+                                خصم {{ $discount }}%
+                            </div>
+                            @endif
+
+                            @if($isActive)
+                            <div class="absolute top-3 right-3 bg-gold-400 text-brand-900 text-xs font-bold px-3 py-1.5 rounded-full shadow-md flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 bg-brand-900 rounded-full animate-pulse"></span>
+                                عرض ساري
+                            </div>
+                            @endif
+                        </div>
+
+                        <div class="p-5">
+                            <h3 class="text-base font-black text-brand-800 mb-2 line-clamp-1 leading-snug">{{ $offer->title }}</h3>
+
+                            <div class="flex items-end gap-2 mb-3">
+                                <span class="text-xl font-black text-brand-800">{{ $offer->price }} <span class="text-xs font-semibold">ر.س</span></span>
+                                @if($offer->old_price)
+                                <span class="text-sm text-gray-400 line-through decoration-red-400">{{ $offer->old_price }} ر.س</span>
+                                @endif
+                            </div>
+
+                            <div class="flex items-center gap-1.5 text-gray-400 text-xs mb-4 bg-brand-50/60 px-3 py-2 rounded-lg">
+                                <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-500 flex-shrink-0"></i>
+                                <span>ينتهي في: {{ \Carbon\Carbon::parse($offer->end_date)->format('d M Y') }}</span>
+                            </div>
+
+                            <a href="{{ route('booking.index') }}"
+                                class="offer-book-btn w-full flex items-center justify-center gap-2 bg-gold-400 hover:bg-gold-500 text-brand-900 font-bold py-2.5 rounded-xl text-sm transition-all duration-300 shadow-md hover:shadow-lg group/btn">
+                                <i data-lucide="calendar-check" class="w-4 h-4 group-hover/btn:animate-bounce"></i>
+                                احجزي الآن
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                @endforeach
+
+            </div>
+        </div>
+    </div>
+</section>
+@endisset
+
 @include('includes.working')
 @include('includes.departments')
 @include('includes.tobooking')

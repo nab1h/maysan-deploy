@@ -365,6 +365,182 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+
+        /* ========== OFFERS CAROUSEL ========== */
+        .offers-track {
+            display: flex;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .offer-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .offer-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 60px rgba(19, 81, 88, 0.15);
+        }
+
+        .offer-card:hover .offer-img {
+            transform: scale(1.08);
+        }
+
+        .offer-book-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .offer-book-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: right 0.5s ease;
+        }
+
+        .offer-book-btn:hover::before {
+            right: 100%;
+        }
+
+        .offer-book-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 25px rgba(212, 168, 83, 0.4);
+        }
+
+        @keyframes offerFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-6px) rotate(-2deg);
+            }
+        }
+
+        .offer-badge-float {
+            animation: offerFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes offerPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.03);
+            }
+        }
+
+        .offer-progress-bar {
+            animation: offerPulse 2.5s ease-in-out infinite;
+        }
+
+        .offer-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #c5d9db;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .offer-dot.active {
+            width: 32px;
+            border-radius: 6px;
+            background: #135158;
+        }
+
+        .offer-nav-btn {
+            transition: all 0.3s ease;
+        }
+
+        .offer-nav-btn:hover {
+            background: #135158;
+            color: white;
+            border-color: #135158;
+        }
+
+        /* Toast */
+        .toast-msg {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .toast-msg.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ===== INFINITE MARQUEE ===== */
+        .marquee-container {
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            gap: 20px;
+            padding: 10px 0;
+        }
+
+        .marquee-card {
+            flex-shrink: 0;
+        }
+
+        /* حركة من اليمين لليسار - سريعة ولانهائية */
+        .marquee-rtl {
+            animation: marqueeScrollRTL 10s linear infinite;
+        }
+
+        .marquee-rtl:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes marqueeScrollRTL {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* زر احجزي الآن تأثير */
+        .offer-book-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-book-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: right 0.5s ease;
+        }
+
+        .offer-book-btn:hover::before {
+            right: 100%;
+        }
+
+        .offer-book-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(212, 168, 83, 0.3);
+        }
     </style>
 </head>
 

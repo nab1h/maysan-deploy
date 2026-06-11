@@ -427,6 +427,32 @@
             if (typeof lucide !== 'undefined') lucide.createIcons();
         });
     }
+
+    // ===== OFFER BOOK HANDLER =====
+    function handleOfferBook(name) {
+        const toast = document.getElementById('offerToast');
+        if (toast) {
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+            toastTitle.textContent = `جاري حجز: ${name}`;
+            toastMessage.textContent = 'سيتم تحويلك لصفحة الحجز خلال لحظات...';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        setTimeout(() => {
+            const bookingSection = document.getElementById('booking');
+            if (bookingSection) {
+                const navbar = document.getElementById('navbar');
+                const offset = navbar ? navbar.offsetHeight : 80;
+                const top = bookingSection.getBoundingClientRect().top + window.scrollY - offset;
+                window.scrollTo({
+                    top,
+                    behavior: 'smooth'
+                });
+            }
+        }, 1500);
+    }
 </script>
 
 <!-- ===== WELCOME ALERT ===== -->
